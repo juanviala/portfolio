@@ -16,22 +16,77 @@
 <body>
 
     <header class="portfolio-header">
-        <h1>Creative portfolio</h1>
+        <h1>Juan V's creative portfolio</h1>
         <p>A sample</p>
     </header>
 
-    <main class="portfolio-grid">
+    <section class="featured-section" aria-labelledby="featured-title">
+        <!--<div class="featured-heading">
+            <h2 id="featured-title">Featured 9:16</h2>
+            <p>Three concepts with context on hook, pacing, and format.</p>
+        </div>-->
+
+        <div class="featured-grid">
+            <article class="featured-card">
+                <div class="grid-item aspect-9-16" data-type="video" data-src="./media/featured/pov-pickup.mp4"
+                    data-title="doordash-for-dashers">
+                    <video autoplay loop muted playsinline preload="metadata">
+                        <source src="./media/featured/pov-pickup.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="featured-meta">
+                    <span class="featured-label">POV Pickup</span>
+                    <h3>DoorDash for Dashers</h3>
+					<p>$2.527.000+ of aggregated spend in the last 60 days (Nov-Dec 2026).</p>
+					<p>Consistent winner across platforms during its whole runtime.</p>
+                </div>
+            </article>
+
+            <article class="featured-card">
+                <div class="grid-item aspect-9-16" data-type="video" data-src="./media/featured/scc-factory.mp4"
+                    data-title="self-financial">
+                    <video autoplay loop muted playsinline preload="metadata">
+                        <source src="./media/featured/scc-factory.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="featured-meta">
+                    <span class="featured-label">SCC Factory</span>
+					<h3>Self Financial</h3>
+					<p>$900.000+ of aggregated spend in 2026.</p>
+					<p>Top spender in both Meta and TikTok.</p>
+                </div>
+            </article>
+
+            <article class="featured-card">
+                <div class="grid-item aspect-9-16" data-type="video" data-src="./media/featured/stick-figures.mp4"
+                    data-title="brigit">
+                    <video autoplay loop muted playsinline preload="metadata">
+                        <source src="./media/featured/stick-figures.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="featured-meta">
+                    <span class="featured-label">Just a Nightmare</span>
+                    <h3>Brigit</h3>
+                    <p>$720.000+ of spend since launch.</p>
+					<p>Top video in the account. Less than half the avg. CPA ($16 vs. $34).</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="portfolio-grid">
         <div class="grid-item aspect-9-16" data-type="video" data-src="./media/d124_mercari.mp4">
             <video autoplay loop muted playsinline>
                 <source src="./media/d124_mercari.mp4" type="video/mp4">
             </video>
         </div>
-		
-		<div class="grid-item aspect-9-16" data-type="video" data-src="./media/dv360_dweb_mercari.mp4">
+
+        <div class="grid-item aspect-9-16" data-type="video" data-src="./media/dv360_dweb_mercari.mp4">
             <video autoplay loop muted playsinline>
                 <source src="./media/dv360_dweb_mercari.mp4" type="video/mp4">
             </video>
         </div>
+
         <div class="grid-item aspect-16-9" data-type="video" data-src="./media/self_d140_phonetransfer.mp4">
             <video autoplay loop muted playsinline>
                 <source src="./media/self_d140_phonetransfer.mp4" type="video/mp4">
@@ -59,8 +114,6 @@
         <div class="grid-item aspect-1-1" data-type="image" data-src="./media/hims_sheknowsyougotyourpill.jpg">
             <img src="./media/hims_sheknowsyougotyourpill.jpg" alt="Imagen 1:1">
         </div>
-
-
 
         <div class="grid-item aspect-9-16" data-type="video" data-src="./media/brig_d99_brigitjams.mp4">
             <video autoplay loop muted playsinline>
@@ -95,7 +148,6 @@
                 <source src="./media/chew_messagingmom.mp4" type="video/mp4">
             </video>
         </div>
-
 
         <div class="grid-item aspect-9-16" data-type="video" data-src="./media/ddcx_D22_antigravportals.mp4">
             <video autoplay loop muted playsinline>
@@ -179,7 +231,6 @@
             </video>
         </div>
 
-
         <div class="grid-item aspect-9-16" data-type="video" data-src="./media/dddx_d82_doorcam.mp4">
             <video autoplay loop muted playsinline>
                 <source src="./media/dddx_d82_doorcam.mp4" type="video/mp4">
@@ -234,17 +285,13 @@
                 <source src="./media/zala_d1_visualmashup.mp4" type="video/mp4">
             </video>
         </div>
-
-
-    </main>
+    </section>
 
     <div id="myModal" class="modal">
         <span class="modal-close">&times;</span>
         <div class="modal-content" id="modal-content-container">
         </div>
     </div>
-
-
 
 </body>
 
