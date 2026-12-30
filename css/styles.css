@@ -1,210 +1,310 @@
-   /* Estilos generales y variables de color */
-   :root {
-       --background-color: #121212;
-       --text-color: #ffffff;
-       --modal-background: rgba(0, 0, 0, 0.85);
-       --grid-gap: 15px;
-   }
+/* General styles and color tokens */
+:root {
+    --background-color: #121212;
+    --text-color: #ffffff;
+    --modal-background: rgba(0, 0, 0, 0.85);
+    --grid-gap: 15px;
+    --featured-max-width: 960px;
+    --portfolio-max-width: 1440px;
+}
 
-   body {
-       margin: 0;
-       font-family: 'Montserrat', sans-serif;
-       background-image: url("../images/dot-grid-invert.jpg");
-       background-color: var(--background-color);
-       color: var(--text-color);
-       -webkit-font-smoothing: antialiased;
-       -moz-osx-font-smoothing: grayscale;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
-   }
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-image: url("../images/dot-grid-invert.jpg");
+    background-color: var(--background-color);
+    color: var(--text-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
 
-   /* Encabezado del portfolio */
-   .portfolio-header {
-       text-align: center;
-       padding: 40px 20px;
-   }
+/* Header */
+.portfolio-header {
+    text-align: center;
+    padding: 40px 20px 28px;
+}
 
-   .portfolio-header h1 {
-       margin: 0;
-       font-size: 2.5rem;
-       font-style: italic;
-       font-weight: 700;
-   }
+.portfolio-header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-style: italic;
+    font-weight: 700;
+}
 
-   .portfolio-header p {
-       font-size: 1.1rem;
-       opacity: 0.8;
-       margin-top: 10px;
-   }
+.portfolio-header p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin-top: 10px;
+}
 
-   /* Grilla del portfolio */
-   .portfolio-grid {
-       display: grid;
-       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-       gap: var(--grid-gap);
-       padding: var(--grid-gap);
-       justify-content: center;
-   }
+/* Featured 9:16 section (capped width on large screens) */
+.featured-section {
+    max-width: var(--featured-max-width);
+    margin: 0 auto 56px;
+    padding: 0 20px;
+}
 
-   .grid-item {
-       position: relative;
-       overflow: hidden;
-       cursor: pointer;
-       background-color: #222;
-       border-radius: 8px;
-       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-       transition: transform 0.3s ease, box-shadow 0.3s ease;
-   }
+.featured-heading {
+    text-align: center;
+    margin-bottom: 24px;
+}
 
-   .grid-item:hover {
-       transform: scale(1.03);
-       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-   }
+.featured-heading h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
 
-   .grid-item video,
-   .grid-item img {
-       width: 100%;
-       height: 100%;
-       object-fit: cover;
-       display: block;
-   }
+.featured-heading p {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+    opacity: 0.72;
+}
 
-   /* Clases para manejar las relaciones de aspecto */
-   .aspect-16-9 {
-       grid-column: span 2;
-       grid-row: span 1;
-       padding-top: 56.25%;
-       /* 9 / 16 = 0.5625 */
-   }
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
 
-   .aspect-9-16 {
-       grid-column: span 1;
-       grid-row: span 2;
-       padding-top: 177.77%;
-       /* 16 / 9 = 1.7777 */
-   }
+.featured-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px;
+}
 
-   .aspect-1-1 {
-       grid-column: span 1;
-       grid-row: span 1;
-       padding-top: 100%;
-   }
+.featured-card .grid-item.aspect-9-16 {
+    grid-row: span 1;
+    width: 100%;
+}
 
-   /* Posicionamiento del contenido dentro de la grilla */
-   .grid-item>* {
-       position: absolute;
-       top: 0;
-       left: 0;
-       width: 100%;
-       height: 100%;
-   }
+.featured-meta {
+    padding: 2px 4px 6px;
+}
 
-   /* Estilos de la ventana modal */
-   .modal {
-       display: none;
-       position: fixed;
-       z-index: 1000;
-       left: 0;
-       top: 0;
-       width: 100%;
-       height: 100%;
-       overflow: auto;
-       background-color: var(--modal-background);
-       backdrop-filter: blur(8px);
-       -webkit-backdrop-filter: blur(8px);
-       justify-content: center;
-       align-items: center;
-   }
+.featured-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.65;
+    margin-bottom: 6px;
+}
 
-   .modal.active {
-       display: flex;
-   }
+.featured-meta h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
 
-   .modal-content {
-       position: relative;
-       margin: auto;
-       max-width: 90vw;
-       max-height: 90vh;
-       display: flex;
-   }
+.featured-meta p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    opacity: 0.85;
+}
 
-   .modal-content video,
-   .modal-content img {
-       width: 100%;
-       height: auto;
-       max-height: 90vh;
-       display: block;
-       border-radius: 4px;
-   }
+/* Main portfolio grid */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--grid-gap);
+    padding: var(--grid-gap);
+    max-width: var(--portfolio-max-width);
+    margin: 0 auto;
+    justify-content: center;
+}
 
-   .modal-close {
-       position: absolute;
-       top: -40px;
-       right: 0;
-       color: var(--text-color);
-       font-size: 35px;
-       font-weight: bold;
-       cursor: pointer;
-       transition: color 0.3s ease;
-   }
+.grid-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #222;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-   .modal-close:hover,
-   .modal-close:focus {
-       color: #bbb;
-       text-decoration: none;
-   }
+.grid-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
 
-   /* Ajustes responsivos para la grilla */
-   @media (max-width: 768px) {
-       .portfolio-grid {
-           grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-       }
+.grid-item video,
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 
-       .aspect-16-9,
-       .aspect-9-16,
-       .aspect-1-1 {
-           grid-column: span 1;
-           grid-row: span 1;
-           padding-top: 100%;
-           /* Todos los ítems se vuelven cuadrados para consistencia */
-       }
+/* Aspect ratio classes */
+.aspect-16-9 {
+    grid-column: span 2;
+    grid-row: span 1;
+    padding-top: 56.25%;
+}
 
-       .aspect-9-16 {
-           padding-top: 150%;
-       }
+.aspect-9-16 {
+    grid-column: span 1;
+    grid-row: span 2;
+    padding-top: 177.77%;
+}
 
-       .aspect-16-9 {
-           padding-top: 56.25%;
-       }
-   }
+.aspect-1-1 {
+    grid-column: span 1;
+    grid-row: span 1;
+    padding-top: 100%;
+}
 
-   @media (max-width: 480px) {
-       .portfolio-grid {
-           grid-template-columns: 1fr;
-           gap: 20px;
-           padding: 20px;
-       }
+.grid-item > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
 
-       .aspect-16-9,
-       .aspect-9-16,
-       .aspect-1-1 {
-           padding-top: 0;
-           /* Permite que el contenido defina la altura */
-           position: relative;
-       }
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: var(--modal-background);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+}
 
-       .aspect-9-16 {
-           padding-top: 177.77%;
-       }
+.modal.active {
+    display: flex;
+}
 
-       .aspect-16-9 {
-           padding-top: 56.25%;
-       }
+.modal-content {
+    position: relative;
+    margin: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
 
-       .aspect-1-1 {
-           padding-top: 100%;
-       }
+.modal-content video,
+.modal-content img {
+    width: 100%;
+    height: auto;
+    max-height: 82vh;
+    display: block;
+    border-radius: 4px;
+}
 
-       .grid-item>* {
-           position: relative;
-       }
-   }
+.modal-caption {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    opacity: 0.9;
+    text-align: center;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    color: var(--text-color);
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    line-height: 1;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+    color: #bbb;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .featured-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .aspect-16-9,
+    .aspect-9-16,
+    .aspect-1-1 {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .aspect-9-16 {
+        padding-top: 150%;
+    }
+
+    .aspect-16-9 {
+        padding-top: 56.25%;
+    }
+
+    .aspect-1-1 {
+        padding-top: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .aspect-16-9,
+    .aspect-9-16,
+    .aspect-1-1 {
+        padding-top: 0;
+        position: relative;
+    }
+
+    .aspect-9-16 {
+        padding-top: 177.77%;
+    }
+
+    .aspect-16-9 {
+        padding-top: 56.25%;
+    }
+
+    .aspect-1-1 {
+        padding-top: 100%;
+    }
+
+    .grid-item > * {
+        position: relative;
+    }
+}
